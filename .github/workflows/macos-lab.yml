@@ -149,9 +149,11 @@ jobs:
             device/drivers/Ath12kWifi/deps
             device/.cache/firmware
 
-      - name: Install build tools
+      - name: Install build tools (Homebrew)
         run: |
-          brew install dtc llvm lld llvm@22 lld@22 cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup unifdef openssl@3 zstd ipsw
+          timeout 180 brew install dtc llvm lld llvm@22 lld@22 cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup unifdef openssl@3 zstd ipsw
+      - name: Link build toolchain
+        run: |
           {
             echo "$HOME/.cargo/bin"
             echo "/opt/homebrew/opt/bison/bin"
@@ -168,9 +170,13 @@ jobs:
           PYTHON
           echo "NATIVE_METAL_DIR=$(pwd)/NativeMetal" >> "$GITHUB_ENV"
           echo "UNIXNU_NATIVEMETAL_DIR=$(pwd)/NativeMetal" >> "$GITHUB_ENV"
-          rustup toolchain install 1.98.0 --profile minimal --component rust-src
-          xcodebuild -version
-          xcrun --sdk iphoneos --show-sdk-version
+      - name: Install Rust toolchain
+        run: |
+          timeout 150 rustup toolchain install 1.98.0 --profile minimal --component rust-src
+      - name: Verify Xcode toolchain
+        run: |
+          timeout 30 xcodebuild -version
+          timeout 30 xcrun --sdk iphoneos --show-sdk-version
       - name: Identify kernel SDK cache
         id: kernel-sdk
         env:

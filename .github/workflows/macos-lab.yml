@@ -150,19 +150,19 @@ jobs:
             device/.cache/firmware
 
       - name: Install dtc (bottle)
-        run: brew install dtc
+        run: brew install --no-upgrade dtc
       - name: Install lld@22 (bottle)
-        run: brew install lld@22
+        run: brew install --no-upgrade --skip-dependents lld@22
       - name: Install mtools
-        run: brew install mtools
+        run: brew install --no-upgrade mtools
       - name: Install glslang
-        run: brew install glslang
+        run: brew install --no-upgrade glslang
       - name: Install spirv-tools
-        run: brew install spirv-tools
+        run: brew install --no-upgrade spirv-tools
       - name: Install shaderc
-        run: brew install shaderc
+        run: brew install --no-upgrade shaderc
       - name: Install bison and unifdef (bottle)
-        run: brew install bison unifdef
+        run: brew install --no-upgrade bison unifdef
       - name: Link build toolchain
         run: |
           {

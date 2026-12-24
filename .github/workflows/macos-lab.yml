@@ -149,9 +149,20 @@ jobs:
             device/drivers/Ath12kWifi/deps
             device/.cache/firmware
 
-      - name: Install build tools (Homebrew)
-        run: |
-          brew install dtc llvm@22 lld@22 mtools glslang shaderc spirv-tools bison unifdef ipsw
+      - name: Install dtc (bottle)
+        run: brew install dtc
+      - name: Install lld@22 (bottle)
+        run: brew install lld@22
+      - name: Install mtools
+        run: brew install mtools
+      - name: Install glslang
+        run: brew install glslang
+      - name: Install spirv-tools
+        run: brew install spirv-tools
+      - name: Install shaderc
+        run: brew install shaderc
+      - name: Install bison and unifdef (bottle)
+        run: brew install bison unifdef
       - name: Link build toolchain
         run: |
           {

@@ -151,7 +151,7 @@ jobs:
 
       - name: Install build tools (Homebrew)
         run: |
-          timeout 180 brew install dtc llvm lld llvm@22 lld@22 cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup unifdef openssl@3 zstd ipsw
+          brew install dtc llvm lld llvm@22 lld@22 cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup unifdef openssl@3 zstd ipsw
       - name: Link build toolchain
         run: |
           {
@@ -172,11 +172,11 @@ jobs:
           echo "UNIXNU_NATIVEMETAL_DIR=$(pwd)/NativeMetal" >> "$GITHUB_ENV"
       - name: Install Rust toolchain
         run: |
-          timeout 150 rustup toolchain install 1.98.0 --profile minimal --component rust-src
+          rustup toolchain install 1.98.0 --profile minimal --component rust-src
       - name: Verify Xcode toolchain
         run: |
-          timeout 30 xcodebuild -version
-          timeout 30 xcrun --sdk iphoneos --show-sdk-version
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
       - name: Identify kernel SDK cache
         id: kernel-sdk
         env:

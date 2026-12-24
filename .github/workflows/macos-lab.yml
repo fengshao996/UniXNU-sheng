@@ -151,7 +151,7 @@ jobs:
 
       - name: Install build tools (Homebrew)
         run: |
-          brew install dtc llvm lld llvm@22 lld@22 cmake mtools ninja glslang shaderc spirv-tools bison pkgconf rustup unifdef openssl@3 zstd ipsw
+          brew install dtc llvm@22 lld@22 mtools glslang shaderc spirv-tools bison unifdef ipsw
       - name: Link build toolchain
         run: |
           {
